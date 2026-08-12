@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI House Dashboard</title>
+  <style>
+    body { background: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 24px; }
+    h1 { color: #38bdf8; margin-bottom: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 8px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    input[type="text"] { width: 70%; padding: 10px; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 6px; }
+    button { padding: 10px 16px; background: #0284c7; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .log-box { background: #090d16; border: 1px solid #334155; padding: 12px; font-family: monospace; height: 260px; overflow-y: auto; color: #a7f3d0; border-radius: 6px; margin-top: 12px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { border-bottom: 1px solid #334155; padding: 8px; text-align: left; }
+    .status { font-weight: bold; }
+    .ok { color: #4ade80; }
+    .off { color: #f87171; }
+  </style>
+</head>
+<body>
+  <h1>AI HOUSE — Real Execution Engine</h1>
+  <div class="card">
+    <h3>Provider Health</h3>
+    <p>Ollama: <span id="ollama-status" class="status off">Checking...</span> | Gemini API: <span id="gemini-status" class="status off">Checking...</span></p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Execute Goal</h3>
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Create AI_HOUSE_TEST.txt" required />
+        <button type="submit">Run Task</button>
+      </form>
+      <div class="log-box" id="logs">> Real execution mode active.</div>
+    </div>
+    <div class="card">
+      <h3>Active Task Board</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Description</th><th>Agent</th><th>State</th></tr></thead>
+        <tbody id="task-table"><tr><td colspan="4">No active tasks</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        
+        const oEl = document.getElementById('ollama-status');
+        oEl.innerText = data.ollama.available ? 'Online (' + data.ollama.models.length + ' models)' : 'Offline';
+        oEl.className = 'status ' + (data.ollama.available ? 'ok' : 'off');
+
+        const gEl = document.getElementById('gemini-status');
+        gEl.innerText = data.gemini.available ? 'Connected' : 'Missing API Key';
+        gEl.className = 'status ' + (data.gemini.available ? 'ok' : 'off');
+      } catch (e) {}
+    }
+
+    async function loadTasks() {
+      try {
+        const res = await fetch('/api/tasks');
+        const tasks = await res.json();
+        const tbody = document.getElementById('task-table');
+        if (tasks.length === 0) return;
+        tbody.innerHTML = tasks.map(t => `<tr><td>${t.id}</td><td>${t.description}</td><td>${t.assignedAgent}</td><td>${t.state}</td></tr>`).join('');
+      } catch (e) {}
+    }
+
+    document.getElementById('task-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('task-input');
+      const goal = input.value;
+      input.value = '';
+      
+      const logs = document.getElementById('logs');
+      logs.innerHTML += `<div style="color:#38bdf8">> Triggered Task: "${goal}"</div>`;
+
+      try {
+        const res = await fetch('/api/execute', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ goal })
+        });
+        const data = await res.json();
+        logs.innerHTML += `<div>[File Tool]: Created file at ${data.filePath}</div>`;
+        logs.innerHTML += `<div>[Read-Back]: Content read -> "${data.readBackText}"</div>`;
+        logs.innerHTML += `<div style="color:${data.verified ? '#4ade80' : '#f87171'}">[Verification]: ${data.verified ? 'VERIFIED (Text matches expected target)' : 'FAILED'}</div>`;
+        loadTasks();
+      } catch (err) {
+        logs.innerHTML += `<div style="color:#f87171">Error: ${err.message}</div>`;
+      }
+    });
+
+    loadStatus();
+    loadTasks();
+    setInterval(loadStatus, 5000);
+  </script>
+</body>
+</html>
