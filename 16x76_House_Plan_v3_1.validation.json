@@ -1,0 +1,195 @@
+{
+  "valid": true,
+  "timestamp": "2026-08-12T05:01:52.896Z",
+  "errors": [],
+  "checks": {
+    "plot": true,
+    "dimensions": true,
+    "boundariesAndWalls": true,
+    "overlaps": true,
+    "setbacks": true,
+    "openingsGeometry": true,
+    "programRequirement": true
+  },
+  "wallGraph": {
+    "exteriorWallSegmentsCount": 33,
+    "partitionWallsCount": 19,
+    "sharedPartitions": [
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Front Verandah / Parking",
+          "Drawing / Living Room"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Drawing / Living Room",
+          "Staircase & Passage"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Staircase & Passage",
+          "Courtyard / O.T.S."
+        ],
+        "lengthInches": 54
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Staircase & Passage",
+          "Common Toilet"
+        ],
+        "lengthInches": 120
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "vertical",
+        "between": [
+          "Courtyard / O.T.S.",
+          "Common Toilet"
+        ],
+        "lengthInches": 60
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Courtyard / O.T.S.",
+          "Dining Area"
+        ],
+        "lengthInches": 54
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Common Toilet",
+          "Dining Area"
+        ],
+        "lengthInches": 120
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Dining Area",
+          "Kitchen"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Kitchen",
+          "Bedroom 1"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "Ground Floor",
+        "type": "horizontal",
+        "between": [
+          "Bedroom 1",
+          "Rear Utility / Yard"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Front Balcony",
+          "Bedroom 2 (Master)"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Bedroom 2 (Master)",
+          "Staircase Landing"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Staircase Landing",
+          "Cutout / O.T.S."
+        ],
+        "lengthInches": 54
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Staircase Landing",
+          "Upper Toilet"
+        ],
+        "lengthInches": 120
+      },
+      {
+        "floor": "First Floor",
+        "type": "vertical",
+        "between": [
+          "Cutout / O.T.S.",
+          "Upper Toilet"
+        ],
+        "lengthInches": 60
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Cutout / O.T.S.",
+          "Family Lounge"
+        ],
+        "lengthInches": 54
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Upper Toilet",
+          "Family Lounge"
+        ],
+        "lengthInches": 120
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Family Lounge",
+          "Bedroom 3"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "floor": "First Floor",
+        "type": "horizontal",
+        "between": [
+          "Bedroom 3",
+          "Rear Open Terrace"
+        ],
+        "lengthInches": 174
+      }
+    ]
+  },
+  "summary": {
+    "totalFloors": 2,
+    "totalBedrooms": 3
+  }
+}

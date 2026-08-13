@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "title": "16x76 Single Family Row House",
+    "units": "inches",
+    "version": "3.0"
+  },
+  "plot": {
+    "widthInches": 192,
+    "depthInches": 912,
+    "setbacks": {
+      "front": 36,
+      "rear": 36,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "walls": {
+    "outerInches": 9,
+    "partitionInches": 4.5
+  },
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "FRONT VERANDAH / PARKING",
+      "type": "porch",
+      "x": 9,
+      "y": 9,
+      "w": 174,
+      "h": 108
+    },
+    {
+      "id": "r2",
+      "name": "DRAWING / LIVING ROOM",
+      "type": "living",
+      "x": 9,
+      "y": 117,
+      "w": 174,
+      "h": 180
+    },
+    {
+      "id": "r3",
+      "name": "STAIRCASE & PASSAGE",
+      "type": "circulation",
+      "x": 9,
+      "y": 297,
+      "w": 174,
+      "h": 108
+    },
+    {
+      "id": "r4",
+      "name": "COURTYARD / O.T.S.",
+      "type": "open_sky",
+      "x": 9,
+      "y": 405,
+      "w": 54,
+      "h": 60
+    },
+    {
+      "id": "r5",
+      "name": "COMMON TOILET",
+      "type": "toilet",
+      "x": 63,
+      "y": 405,
+      "w": 120,
+      "h": 60
+    },
+    {
+      "id": "r6",
+      "name": "DINING AREA",
+      "type": "dining",
+      "x": 9,
+      "y": 465,
+      "w": 174,
+      "h": 132
+    },
+    {
+      "id": "r7",
+      "name": "KITCHEN",
+      "type": "kitchen",
+      "x": 9,
+      "y": 597,
+      "w": 174,
+      "h": 108
+    },
+    {
+      "id": "r8",
+      "name": "BEDROOM 1",
+      "type": "bedroom",
+      "x": 9,
+      "y": 705,
+      "w": 174,
+      "h": 162
+    },
+    {
+      "id": "r9",
+      "name": "REAR UTILITY / YARD",
+      "type": "yard",
+      "x": 9,
+      "y": 867,
+      "w": 174,
+      "h": 36
+    }
+  ],
+  "openings": [
+    {
+      "type": "door",
+      "widthInches": 36,
+      "wall": "front",
+      "roomId": "r2"
+    },
+    {
+      "type": "door",
+      "widthInches": 30,
+      "wall": "interior",
+      "roomId": "r5"
+    },
+    {
+      "type": "window",
+      "widthInches": 48,
+      "wall": "exterior",
+      "roomId": "r2"
+    },
+    {
+      "type": "window",
+      "widthInches": 36,
+      "wall": "ots",
+      "roomId": "r4"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "valid": true,
+  "timestamp": "2026-08-12T04:55:03.011Z",
+  "errors": [],
+  "checks": {
+    "plot": true,
+    "dimensions": true,
+    "boundaries": true,
+    "overlaps": true,
+    "setbacks": true,
+    "openings": true
+  },
+  "wallGraph": {
+    "exteriorWallsCount": 4,
+    "partitionWallsCount": 10,
+    "sharedPartitions": [
+      {
+        "type": "horizontal",
+        "between": [
+          "FRONT VERANDAH / PARKING",
+          "DRAWING / LIVING ROOM"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "DRAWING / LIVING ROOM",
+          "STAIRCASE & PASSAGE"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "STAIRCASE & PASSAGE",
+          "COURTYARD / O.T.S."
+        ],
+        "lengthInches": 54
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "STAIRCASE & PASSAGE",
+          "COMMON TOILET"
+        ],
+        "lengthInches": 120
+      },
+      {
+        "type": "vertical",
+        "between": [
+          "COURTYARD / O.T.S.",
+          "COMMON TOILET"
+        ],
+        "lengthInches": 60
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "COURTYARD / O.T.S.",
+          "DINING AREA"
+        ],
+        "lengthInches": 54
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "COMMON TOILET",
+          "DINING AREA"
+        ],
+        "lengthInches": 120
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "DINING AREA",
+          "KITCHEN"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "KITCHEN",
+          "BEDROOM 1"
+        ],
+        "lengthInches": 174
+      },
+      {
+        "type": "horizontal",
+        "between": [
+          "BEDROOM 1",
+          "REAR UTILITY / YARD"
+        ],
+        "lengthInches": 174
+      }
+    ]
+  }
+}

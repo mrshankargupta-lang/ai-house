@@ -1,0 +1,573 @@
+{
+  "valid": true,
+  "timestamp": "2026-08-12T05:20:25.716Z",
+  "errors": [],
+  "checks": {
+    "plot": true,
+    "dimensions": true,
+    "boundariesAndWalls": true,
+    "overlaps": true,
+    "setbacks": true,
+    "openingsGeometry": true,
+    "programRequirement": true,
+    "wallTopology": true
+  },
+  "topologySummary": {
+    "totalFloors": 2,
+    "totalBedrooms": 3,
+    "consolidatedWallRuns": [
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 9,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Front Verandah"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 105,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Front Verandah",
+          "Living Room"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 297,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Living Room",
+          "Kitchen / Dining"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 441,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Kitchen / Dining",
+          "Staircase Passage"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 537,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Staircase Passage",
+          "Master Bedroom"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 705,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Master Bedroom",
+          "Attached Bath"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 789,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Attached Bath",
+          "Rear Utility Yard"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 903,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Rear Utility Yard"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "VERTICAL",
+        "fixedAxisCoord": 9,
+        "range": [
+          9,
+          903
+        ],
+        "grossLengthInches": 894,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Front Verandah",
+          "Living Room",
+          "Kitchen / Dining",
+          "Staircase Passage",
+          "Master Bedroom",
+          "Attached Bath",
+          "Rear Utility Yard"
+        ]
+      },
+      {
+        "floor": "Ground Floor",
+        "orientation": "VERTICAL",
+        "fixedAxisCoord": 183,
+        "range": [
+          9,
+          903
+        ],
+        "grossLengthInches": 894,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Front Verandah",
+          "Living Room",
+          "Kitchen / Dining",
+          "Staircase Passage",
+          "Master Bedroom",
+          "Attached Bath",
+          "Rear Utility Yard"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 9,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Front Balcony"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 105,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Front Balcony",
+          "Bedroom 2"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 285,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Bedroom 2",
+          "Family Lounge"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 441,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Family Lounge",
+          "Staircase Passage"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 537,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Staircase Passage",
+          "Bedroom 3"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 705,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Bedroom 3",
+          "Common Bath"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 789,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "PARTITION_4_5IN",
+        "roomsInvolved": [
+          "Common Bath",
+          "Rear Terrace"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "HORIZONTAL",
+        "fixedAxisCoord": 903,
+        "range": [
+          9,
+          183
+        ],
+        "grossLengthInches": 174,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Rear Terrace"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "VERTICAL",
+        "fixedAxisCoord": 9,
+        "range": [
+          9,
+          903
+        ],
+        "grossLengthInches": 894,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Front Balcony",
+          "Bedroom 2",
+          "Family Lounge",
+          "Staircase Passage",
+          "Bedroom 3",
+          "Common Bath",
+          "Rear Terrace"
+        ]
+      },
+      {
+        "floor": "First Floor",
+        "orientation": "VERTICAL",
+        "fixedAxisCoord": 183,
+        "range": [
+          9,
+          903
+        ],
+        "grossLengthInches": 894,
+        "classification": "EXTERIOR_9IN",
+        "roomsInvolved": [
+          "Front Balcony",
+          "Bedroom 2",
+          "Family Lounge",
+          "Staircase Passage",
+          "Bedroom 3",
+          "Common Bath",
+          "Rear Terrace"
+        ]
+      }
+    ],
+    "openingCoordinates": [
+      {
+        "floor": "Ground Floor",
+        "id": "op1",
+        "type": "door",
+        "room": "Living Room",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 69,
+            "y": 105
+          },
+          "p2": {
+            "x": 105,
+            "y": 105
+          }
+        },
+        "widthInches": 36
+      },
+      {
+        "floor": "Ground Floor",
+        "id": "op2",
+        "type": "window",
+        "room": "Living Room",
+        "wall": "west",
+        "segment": {
+          "p1": {
+            "x": 9,
+            "y": 141
+          },
+          "p2": {
+            "x": 9,
+            "y": 189
+          }
+        },
+        "widthInches": 48
+      },
+      {
+        "floor": "Ground Floor",
+        "id": "op3",
+        "type": "door",
+        "room": "Kitchen / Dining",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 297
+          },
+          "p2": {
+            "x": 65,
+            "y": 297
+          }
+        },
+        "widthInches": 32
+      },
+      {
+        "floor": "Ground Floor",
+        "id": "op4",
+        "type": "door",
+        "room": "Master Bedroom",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 537
+          },
+          "p2": {
+            "x": 69,
+            "y": 537
+          }
+        },
+        "widthInches": 36
+      },
+      {
+        "floor": "Ground Floor",
+        "id": "op5",
+        "type": "window",
+        "room": "Master Bedroom",
+        "wall": "south",
+        "segment": {
+          "p1": {
+            "x": 57,
+            "y": 705
+          },
+          "p2": {
+            "x": 105,
+            "y": 705
+          }
+        },
+        "widthInches": 48
+      },
+      {
+        "floor": "Ground Floor",
+        "id": "op6",
+        "type": "door",
+        "room": "Attached Bath",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 705
+          },
+          "p2": {
+            "x": 63,
+            "y": 705
+          }
+        },
+        "widthInches": 30
+      },
+      {
+        "floor": "First Floor",
+        "id": "op7",
+        "type": "door",
+        "room": "Bedroom 2",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 105
+          },
+          "p2": {
+            "x": 69,
+            "y": 105
+          }
+        },
+        "widthInches": 36
+      },
+      {
+        "floor": "First Floor",
+        "id": "op8",
+        "type": "window",
+        "room": "Bedroom 2",
+        "wall": "south",
+        "segment": {
+          "p1": {
+            "x": 57,
+            "y": 285
+          },
+          "p2": {
+            "x": 105,
+            "y": 285
+          }
+        },
+        "widthInches": 48
+      },
+      {
+        "floor": "First Floor",
+        "id": "op9",
+        "type": "door",
+        "room": "Family Lounge",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 285
+          },
+          "p2": {
+            "x": 69,
+            "y": 285
+          }
+        },
+        "widthInches": 36
+      },
+      {
+        "floor": "First Floor",
+        "id": "op10",
+        "type": "door",
+        "room": "Bedroom 3",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 537
+          },
+          "p2": {
+            "x": 69,
+            "y": 537
+          }
+        },
+        "widthInches": 36
+      },
+      {
+        "floor": "First Floor",
+        "id": "op11",
+        "type": "window",
+        "room": "Bedroom 3",
+        "wall": "south",
+        "segment": {
+          "p1": {
+            "x": 57,
+            "y": 705
+          },
+          "p2": {
+            "x": 105,
+            "y": 705
+          }
+        },
+        "widthInches": 48
+      },
+      {
+        "floor": "First Floor",
+        "id": "op12",
+        "type": "door",
+        "room": "Common Bath",
+        "wall": "north",
+        "segment": {
+          "p1": {
+            "x": 33,
+            "y": 705
+          },
+          "p2": {
+            "x": 63,
+            "y": 705
+          }
+        },
+        "widthInches": 30
+      },
+      {
+        "floor": "First Floor",
+        "id": "op13",
+        "type": "door",
+        "room": "Front Balcony",
+        "wall": "south",
+        "segment": {
+          "p1": {
+            "x": 69,
+            "y": 105
+          },
+          "p2": {
+            "x": 105,
+            "y": 105
+          }
+        },
+        "widthInches": 36
+      }
+    ]
+  }
+}
