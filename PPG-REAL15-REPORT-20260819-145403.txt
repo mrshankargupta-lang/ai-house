@@ -1,0 +1,16 @@
+BASELINE | PASS
+01 | Peak detector | PASS
+02 | Refractory period | PASS
+03 | Adaptive threshold | PASS
+04 | Signal quality | PASS
+05 | RED/IR AC/DC | PASS
+06 | SpO2 windowing | PASS
+07 | SpO2 calibration separation | PASS
+08 | Motion/artifact rejection | PASS
+09 | RR validation | PASS
+10 | HR calculation | PASS
+11 | HRV validation | PASS
+12 | Confidence scoring | PASS
+13 | Processing pipeline cleanup | PASS
+14 | Synthetic/noise tests | PASS
+15 | Full regression | PASS

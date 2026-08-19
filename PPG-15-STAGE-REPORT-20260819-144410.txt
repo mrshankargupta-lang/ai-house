@@ -1,0 +1,37 @@
+PPG-UNIVERSAL 15-STAGE REPORT
+Started: 08/19/2026 14:44:11
+
+BASELINE: PASS
+01 | 01 Peak detector | BLOCKED | patch missing
+02 | 02 Refractory period | BLOCKED | patch missing
+03 | 03 Adaptive threshold | BLOCKED | patch missing
+04 | 04 Signal quality | BLOCKED | patch missing
+05 | 05 RED IR AC DC | BLOCKED | patch missing
+06 | 06 SpO2 windowing | BLOCKED | patch missing
+07 | 07 SpO2 calibration separation | BLOCKED | patch missing
+08 | 08 Motion artifact rejection | BLOCKED | patch missing
+09 | 09 RR validation | BLOCKED | patch missing
+10 | 10 HR calculation | BLOCKED | patch missing
+11 | 11 HRV validation | BLOCKED | patch missing
+12 | 12 Confidence scoring | BLOCKED | patch missing
+13 | 13 Processing pipeline cleanup | BLOCKED | patch missing
+14 | 14 Synthetic noise tests | BLOCKED | patch missing
+15 | 15 Full regression | BLOCKED | patch missing
+01 | 01 Peak detector | BLOCKED | patch missing
+02 | 02 Refractory period | BLOCKED | patch missing
+03 | 03 Adaptive threshold | BLOCKED | patch missing
+04 | 04 Signal quality | BLOCKED | patch missing
+05 | 05 RED IR AC DC | BLOCKED | patch missing
+06 | 06 SpO2 windowing | BLOCKED | patch missing
+07 | 07 SpO2 calibration separation | BLOCKED | patch missing
+08 | 08 Motion artifact rejection | BLOCKED | patch missing
+09 | 09 RR validation | BLOCKED | patch missing
+10 | 10 HR calculation | BLOCKED | patch missing
+11 | 11 HRV validation | BLOCKED | patch missing
+12 | 12 Confidence scoring | BLOCKED | patch missing
+13 | 13 Processing pipeline cleanup | BLOCKED | patch missing
+14 | 14 Synthetic noise tests | BLOCKED | patch missing
+15 | 15 Full regression | BLOCKED | patch missing
+
+Backup directory: C:\Users\DELL\PPG-Universal\patch-backups\20260819-144410
+Completed: 08/19/2026 14:44:13

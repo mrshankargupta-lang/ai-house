@@ -1,0 +1,506 @@
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_acquisition.h
+============================================================
+#pragma once
+#include "ppg_module.h"
+typedef struct {
+    PPGSample buffer[1024];
+    uint16_t write_index;
+    uint16_t read_index;
+} PPGBuffer;
+void ppg_buffer_init(PPGBuffer*);
+bool ppg_buffer_push(PPGBuffer*,const PPGSample*);
+bool ppg_buffer_pop(PPGBuffer*,PPGSample*);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_beat.h
+============================================================
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+typedef struct {
+    float threshold;
+    float envelope;
+    float previous;
+    float current;
+    uint32_t last_peak_ms;
+    bool candidate;
+} PPGBeatDetector;
+void ppg_beat_init(PPGBeatDetector*);
+bool ppg_beat_process(PPGBeatDetector*,float,uint32_t,uint32_t*);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_confidence.h
+============================================================
+#pragma once
+typedef struct {
+    float sensor;
+    float waveform;
+    float hr;
+    float spo2;
+    float hrv;
+    float overall;
+} PPGConfidence;
+PPGConfidence ppg_confidence_calculate(float,float,float,float,float);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_filter.h
+============================================================
+#pragma once
+typedef struct {
+    float dc;
+    float ac;
+    float filtered;
+    float dc_alpha;
+    float filter_alpha;
+} PPGFilter;
+void ppg_filter_init(PPGFilter*,float,float);
+float ppg_filter_process(PPGFilter*,float);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_hrv.h
+============================================================
+#pragma once
+#include <stdint.h>
+typedef struct {
+    float mean_rr;
+    float sdnn;
+    float rmssd;
+    float pnn50;
+    float sd1;
+    float sd2;
+    uint16_t valid_intervals;
+} HRVResult;
+HRVResult ppg_hrv_calculate(const float*,uint16_t);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_module.h
+============================================================
+#pragma once
+#include <stdint.h>
+#include <stdbool.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define PPG_SAMPLE_RATE_HZ 100
+#define PPG_MAX_RR 64
+
+typedef struct {
+    uint32_t timestamp_ms;
+    uint32_t red;
+    uint32_t ir;
+} PPGSample;
+
+typedef struct {
+    float hr_bpm;
+    float spo2_percent;
+    float mean_rr_ms;
+    float sdnn_ms;
+    float rmssd_ms;
+    float pnn50_percent;
+    float sd1_ms;
+    float sd2_ms;
+    float sensor_quality;
+    float waveform_quality;
+    float spo2_quality;
+    float overall_quality;
+    bool finger_present;
+    bool hr_valid;
+    bool spo2_valid;
+    bool hrv_valid;
+} PPGResult;
+
+typedef struct {
+    float dc_red;
+    float dc_ir;
+    float filtered_ir;
+    float previous_filtered;
+    float previous_previous_filtered;
+    uint32_t last_peak_ms;
+    float rr[PPG_MAX_RR];
+    uint16_t rr_count;
+    float red_ac;
+    float ir_ac;
+    float signal_quality;
+} PPGState;
+
+void ppg_init(PPGState *s);
+void ppg_process_sample(PPGState *s,const PPGSample *sample,PPGResult *result);
+void ppg_calculate_hrv(const PPGState *s,PPGResult *result);
+void ppg_calculate_spo2(const PPGState *s,PPGResult *result);
+
+#ifdef __cplusplus
+}
+#endif
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_quality.h
+============================================================
+#include <stdint.h>
+#pragma once
+#include <stdbool.h>
+typedef struct {
+    float ir_dc;
+    float red_dc;
+    float ir_ac;
+    float red_ac;
+    float quality;
+    bool finger_present;
+    bool clipped;
+    bool saturated;
+} PPGQuality;
+PPGQuality ppg_quality_update(uint32_t red,uint32_t ir);
+
+
+
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_rr.h
+============================================================
+#pragma once
+#include <stdint.h>
+#include <stdbool.h>
+typedef struct {
+    float values[64];
+    uint8_t count;
+    float median;
+    float mean;
+    uint8_t rejected;
+} PPIResult;
+bool ppg_add_rr(PPIResult*,float);
+bool ppg_rr_is_valid(const PPIResult*,float);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg_spo2.h
+============================================================
+#pragma once
+#include <stdbool.h>
+typedef struct {
+    float red_dc;
+    float ir_dc;
+    float red_ac;
+    float ir_ac;
+    float ratio;
+    float spo2;
+    float quality;
+    bool valid;
+} SpO2Result;
+SpO2Result ppg_spo2_calculate(float,float,float,float);
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\include\ppg.h
+============================================================
+#pragma once
+#include "ppg_module.h"
+#include "ppg_acquisition.h"
+#include "ppg_quality.h"
+#include "ppg_filter.h"
+#include "ppg_beat.h"
+#include "ppg_rr.h"
+#include "ppg_hrv.h"
+#include "ppg_spo2.h"
+#include "ppg_confidence.h"
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_acquisition.c
+============================================================
+#include "ppg_acquisition.h"
+#include <string.h>
+void ppg_buffer_init(PPGBuffer *b){memset(b,0,sizeof(*b));}
+bool ppg_buffer_push(PPGBuffer *b,const PPGSample *s)
+{
+    uint16_t n=(b->write_index+1)%1024;
+    if(n==b->read_index)return false;
+    b->buffer[b->write_index]=*s;
+    b->write_index=n;
+    return true;
+}
+bool ppg_buffer_pop(PPGBuffer *b,PPGSample *s)
+{
+    if(b->read_index==b->write_index)return false;
+    *s=b->buffer[b->read_index];
+    b->read_index=(b->read_index+1)%1024;
+    return true;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_beat.c
+============================================================
+#include "ppg_beat.h"
+#include <math.h>
+void ppg_beat_init(PPGBeatDetector *d)
+{
+    d->threshold=0;
+    d->envelope=0;
+    d->previous=0;
+    d->current=0;
+    d->last_peak_ms=0;
+    d->candidate=false;
+}
+bool ppg_beat_process(PPGBeatDetector *d,float x,uint32_t t,uint32_t *peak)
+{
+    d->previous=d->current;
+    d->current=x;
+    d->envelope=0.995f*d->envelope+0.005f*fabsf(x);
+    d->threshold=0.35f*d->envelope;
+
+    if(d->previous>x && d->previous>d->threshold)
+    {
+        if(t-d->last_peak_ms>=300)
+        {
+            d->last_peak_ms=t;
+            if(peak)*peak=t;
+            return true;
+        }
+    }
+    return false;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_confidence.c
+============================================================
+#include "ppg_confidence.h"
+PPGConfidence ppg_confidence_calculate(
+    float sensor,float waveform,float hr,float spo2,float hrv)
+{
+    PPGConfidence c;
+    c.sensor=sensor;
+    c.waveform=waveform;
+    c.hr=hr;
+    c.spo2=spo2;
+    c.hrv=hrv;
+    c.overall=(sensor+waveform+hr+spo2+hrv)/5.0f;
+    return c;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_filter.c
+============================================================
+#include "ppg_filter.h"
+void ppg_filter_init(PPGFilter *f,float da,float fa)
+{
+    f->dc=0; f->ac=0; f->filtered=0;
+    f->dc_alpha=da; f->filter_alpha=fa;
+}
+float ppg_filter_process(PPGFilter *f,float x)
+{
+    f->dc += f->dc_alpha*(x-f->dc);
+    f->ac=x-f->dc;
+    f->filtered += f->filter_alpha*(f->ac-f->filtered);
+    return f->filtered;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_hrv.c
+============================================================
+#include "ppg_hrv.h"
+#include <math.h>
+HRVResult ppg_hrv_calculate(const float *rr,uint16_t n)
+{
+    HRVResult r={0};
+    if(n<2)return r;
+
+    double sum=0;
+    for(uint16_t i=0;i<n;i++)sum+=rr[i];
+    r.mean_rr=sum/n;
+
+    double var=0;
+    for(uint16_t i=0;i<n;i++){
+        double d=rr[i]-r.mean_rr;
+        var+=d*d;
+    }
+    r.sdnn=sqrt(var/(n-1));
+
+    double diff2=0;
+    int nn50=0;
+
+    for(uint16_t i=1;i<n;i++){
+        double d=rr[i]-rr[i-1];
+        diff2+=d*d;
+        if(fabs(d)>50)nn50++;
+    }
+
+    r.rmssd=sqrt(diff2/(n-1));
+    r.pnn50=100.0*nn50/(n-1);
+
+    r.sd1=r.rmssd/sqrt(2.0);
+    r.sd2=sqrt(fmax(0.0,2*r.sdnn*r.sdnn-0.5*r.rmssd*r.rmssd));
+
+    r.valid_intervals=n;
+    return r;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_module.c
+============================================================
+#include "ppg_module.h"
+#include <string.h>
+#include <math.h>
+
+void ppg_init(PPGState *s)
+{
+    memset(s,0,sizeof(*s));
+}
+
+void ppg_process_sample(PPGState *s,const PPGSample *sample,PPGResult *r)
+{
+    if(!s || !sample || !r) return;
+
+    if(s->dc_ir == 0) s->dc_ir=(float)sample->ir;
+    else s->dc_ir += 0.02f*((float)sample->ir-s->dc_ir);
+
+    if(s->dc_red == 0) s->dc_red=(float)sample->red;
+    else s->dc_red += 0.02f*((float)sample->red-s->dc_red);
+
+    s->filtered_ir=(float)sample->ir-s->dc_ir;
+
+    s->ir_ac=0.98f*s->ir_ac+0.02f*fabsf(s->filtered_ir);
+
+    s->signal_quality=s->ir_ac>100.0f?1.0f:0.0f;
+
+    r->sensor_quality=s->signal_quality;
+    r->waveform_quality=s->signal_quality;
+    r->finger_present=(sample->ir>10000);
+}
+#include "ppg_module.h"
+#include <math.h>
+void ppg_calculate_hrv(const PPGState *s,PPGResult *r)
+{
+    if(s->rr_count<2){r->hrv_valid=false;return;}
+
+    float sum=0;
+    for(int i=0;i<s->rr_count;i++)sum+=s->rr[i];
+
+    r->mean_rr_ms=sum/s->rr_count;
+
+    float v=0;
+    for(int i=0;i<s->rr_count;i++){
+        float d=s->rr[i]-r->mean_rr_ms;
+        v+=d*d;
+    }
+
+    r->sdnn_ms=sqrtf(v/(s->rr_count-1));
+
+    float d2=0;
+    int n50=0;
+
+    for(int i=1;i<s->rr_count;i++){
+        float d=s->rr[i]-s->rr[i-1];
+        d2+=d*d;
+        if(fabsf(d)>50)n50++;
+    }
+
+    r->rmssd_ms=sqrtf(d2/(s->rr_count-1));
+    r->pnn50_percent=100.0f*n50/(s->rr_count-1);
+    r->sd1_ms=r->rmssd_ms/sqrtf(2.0f);
+    r->sd2_ms=sqrtf(fmaxf(0,2*r->sdnn_ms*r->sdnn_ms-0.5f*r->rmssd_ms*r->rmssd_ms));
+    r->hrv_valid=true;
+}
+
+void ppg_calculate_spo2(const PPGState *s,PPGResult *r)
+{
+    if(s->dc_red<=0 || s->dc_ir<=0)return;
+
+    float ratio=(s->red_ac/s->dc_red)/(s->ir_ac/s->dc_ir);
+
+    if(ratio<=0 || ratio>2.5f)return;
+
+    r->spo2_percent=110.0f-25.0f*ratio;
+
+    if(r->spo2_percent>100)r->spo2_percent=100;
+    if(r->spo2_percent<70)r->spo2_percent=70;
+
+    r->spo2_quality=1.0f;
+    r->spo2_valid=true;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_quality.c
+============================================================
+#include <stdint.h>
+#include "ppg_quality.h"
+#include <math.h>
+PPGQuality ppg_quality_update(uint32_t red,uint32_t ir)
+{
+    PPGQuality q={0};
+    q.ir_dc=(float)ir;
+    q.red_dc=(float)red;
+    q.finger_present=ir>10000;
+    q.saturated=ir>262000;
+    q.clipped=q.saturated;
+    q.quality=q.finger_present&&!q.saturated?1.0f:0.0f;
+    return q;
+}
+
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_rr.c
+============================================================
+#include "ppg_rr.h"
+#include <math.h>
+#include <stdlib.h>
+static float median(float *a,int n)
+{
+    for(int i=0;i<n-1;i++)
+        for(int j=i+1;j<n;j++)
+            if(a[j]<a[i]){float t=a[i];a[i]=a[j];a[j]=t;}
+    return a[n/2];
+}
+bool ppg_rr_is_valid(const PPIResult *p,float rr)
+{
+    if(rr<300 || rr>2000)return false;
+    if(p->count<3)return true;
+    float x[64];
+    for(int i=0;i<p->count;i++)x[i]=p->values[i];
+    float m=median(x,p->count);
+    return fabsf(rr-m)/m<=0.30f;
+}
+bool ppg_add_rr(PPIResult *p,float rr)
+{
+    if(!ppg_rr_is_valid(p,rr)){p->rejected++;return false;}
+    if(p->count<64)p->values[p->count++]=rr;
+    else {
+        for(int i=1;i<64;i++)p->values[i-1]=p->values[i];
+        p->values[63]=rr;
+    }
+    float sum=0;
+    for(int i=0;i<p->count;i++)sum+=p->values[i];
+    p->mean=sum/p->count;
+    return true;
+}
+
+============================================================
+FILE: C:\Users\DELL\PPG-Universal\core\src\ppg_spo2.c
+============================================================
+#include "ppg_spo2.h"
+#include <math.h>
+SpO2Result ppg_spo2_calculate(float rd,float id,float ra,float ia)
+{
+    SpO2Result s={0};
+
+    if(rd<=0 || id<=0 || ra<=0 || ia<=0)return s;
+
+    float rr=(ra/rd)/(ia/id);
+
+    if(rr<=0 || rr>2.5f)return s;
+
+    s.ratio=rr;
+
+    /*
+       Research placeholder calibration.
+
+       DO NOT interpret as clinical calibration.
+       Real calibration must be experimentally established
+       against an appropriate reference.
+    */
+    s.spo2=110.0f-25.0f*rr;
+
+    if(s.spo2<70)s.spo2=70;
+    if(s.spo2>100)s.spo2=100;
+
+    s.quality=1.0f;
+    s.valid=true;
+    return s;
+}

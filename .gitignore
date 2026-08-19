@@ -1,0 +1,8 @@
+build/
+build-phase2/
+build-phase2-fixed/
+patch-backups/
+*.exe
+*.obj
+*.o
+*.a

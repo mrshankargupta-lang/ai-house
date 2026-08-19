@@ -1,0 +1,10 @@
+#pragma once
+#include "ppg_module.h"
+#include "ppg_acquisition.h"
+#include "ppg_quality.h"
+#include "ppg_filter.h"
+#include "ppg_beat.h"
+#include "ppg_rr.h"
+#include "ppg_hrv.h"
+#include "ppg_spo2.h"
+#include "ppg_confidence.h"
